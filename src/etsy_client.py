@@ -178,6 +178,24 @@ class EtsyClient:
         """Return shipping profiles for a shop."""
         return self._request("GET", f"/shops/{shop_id}/shipping-profiles")
 
+    # ── Receipts (Orders) ─────────────────────────────────────────────────────
+
+    def get_shop_receipts(
+        self,
+        shop_id: int,
+        limit: int = 25,
+        offset: int = 0,
+        was_paid: bool | None = None,
+        was_shipped: bool | None = None,
+    ) -> dict:
+        """Return orders (receipts) for a shop. Requires transactions_r scope."""
+        params: dict = {"limit": limit, "offset": offset}
+        if was_paid is not None:
+            params["was_paid"] = was_paid
+        if was_shipped is not None:
+            params["was_shipped"] = was_shipped
+        return self._request("GET", f"/shops/{shop_id}/receipts", params=params)
+
     # ── Taxonomy ──────────────────────────────────────────────────────────────
 
     def get_seller_taxonomy(self) -> dict:
